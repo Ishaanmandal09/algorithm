@@ -1,41 +1,82 @@
-#include<stdio.h>
-#include<limits.h>
-#define MAX 9999
-int n=4;
-int distant[20][20] = {
-    {0,10,15,20},
-    {5,0,9,10},
-    {6,13,0,12},
-    {8,8,9,0}
-};
-int DP[32][8];
-int TSP(int mark,int postion){
-    int completed_visit = (1<<n)-1;
-    if(mark==completed_visit){
-        return distant[postion][0];
-    }
-    if (DP[mark][postion]!=-1)
+#include <stdio.h>
+
+int matrix[25][25], visited[25], limit, cost = 0;
+
+int tsp(int c)
+{
+    int count, nearest_city = 999;
+    int minimum = 999, temp = 0;
+
+    for (count = 0; count < limit; count++)
     {
-        return DP[mark][postion];
-    }
-    int answer =MAX;
-    for (int city = 0; city < n; city++)
-    {
-        if ((mark&(1<<city))==0)
+        if ((matrix[c][count] != 0) && (visited[count] == 0))
         {
-            int newAnswer = distant[postion][city] = TSP(mark|(1<<city),city);
-            answer =(answer < newAnswer)? answer: newAnswer;
+            if (matrix[c][count] < minimum)
+            {
+                minimum = matrix[c][count];
+                temp = matrix[c][count];
+                nearest_city = count;
+            }
         }
-        
     }
-    return DP[mark][postion]=answer;
+
+    if (minimum != 999)
+    {
+        cost += temp;
+    }
+    return nearest_city;
 }
-int main(){
-    for (int i=0;i<(1<<n);i++){
-        for (int j=0;j<=n;j++){
-            DP[i][j]=-1;
-        }
+
+void minimum_cost(int city)
+{
+    int nearest_city;
+    visited[city] = 1;
+    printf("%d -> ", city + 1);
+
+    nearest_city = tsp(city);
+
+    if (nearest_city == 999)
+    {
+        nearest_city = 0;
+        printf("%d", nearest_city + 1);
+        cost += matrix[city][nearest_city];
+        return;
     }
-    printf("minimum Distance Travelled ->%d\n",TSP(1,0));
+
+    minimum_cost(nearest_city);
+}
+
+int main()
+{
+    int i, j;
+
+    printf("Enter the total number of cities: ");
+    scanf("%d", &limit);
+
+    printf("Enter the cost matrix:\n");
+    for (i = 0; i < limit; i++)
+    {
+        for (j = 0; j < limit; j++)
+        {
+            scanf("%d", &matrix[i][j]);
+        }
+        visited[i] = 0;
+    }
+
+    printf("\nThe Path is:\n");
+    for (i = 0; i < limit; i++)
+    {
+        for (j = 0; j < limit; j++)
+        {
+            printf("\t%d", matrix[i][j]);
+        }
+        printf("\n");
+    }
+
+    printf("\n\nPath:\t");
+    minimum_cost(0);
+
+    printf("\n\nMinimum cost is %d\n", cost);
+
     return 0;
 }

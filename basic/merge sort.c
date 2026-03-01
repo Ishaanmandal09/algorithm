@@ -1,4 +1,4 @@
-#include <stdio.h>
+00 #include <stdio.h>
 void merge(int arr[], int left, int mid, int right) {
     int i, j, k;
     int n1 = mid - left + 1;

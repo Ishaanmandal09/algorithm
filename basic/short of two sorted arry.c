@@ -33,6 +33,7 @@ int main() {
 
     int arr[n+m];
     for (int i = 0; i < n; i++) {
+
         arr[i] = A[i];
     }
     for (int i = 0; i < m; i++) {
